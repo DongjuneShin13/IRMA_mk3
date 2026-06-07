@@ -1,0 +1,14 @@
+langchain
+langchain-community
+langchain-openai
+langchain-core
+openai
+pydantic
+python-dotenv
+postgrest
+openpyxl
+fastapi
+uvicorn[standard]
+jinja2
+redis
+

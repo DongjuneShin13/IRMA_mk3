@@ -1,0 +1,27 @@
+# 환경 변수 (API 키 등 민감 정보)
+.env
+
+# 빌드 시 Git 메타로 생성
+develop_base.txt
+
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# 평가 실행 산출물 (누적) — results/README.md 만 추적
+evaluation/results/scripts/
+evaluation/results/traces/
+evaluation/results/summaries/
+evaluation/results/eval/

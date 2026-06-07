@@ -1,0 +1,2720 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{% if app_name == "IRMA" %}IRMA · 통합 행정·복지 안내{% else %}{{ app_name }} · IRMA{% endif %}</title>
+  <meta name="description" content="{{ app_tagline }}" />
+  <meta property="og:site_name" content="IRMA" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="{{ absolute_base_url }}/" />
+  <meta property="og:title" content="{% if app_name == "IRMA" %}IRMA · 통합 행정·복지 안내{% else %}{{ app_name }} · IRMA{% endif %}" />
+  <meta property="og:description" content="{{ app_tagline }}" />
+  <meta property="og:image" content="{{ absolute_base_url }}/static/og-image.jpg" />
+  <meta property="og:image:secure_url" content="{{ absolute_base_url }}/static/og-image.jpg" />
+  <meta property="og:image:width" content="1024" />
+  <meta property="og:image:height" content="682" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:alt" content="IRMA 통합 행정·복지 안내" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{% if app_name == "IRMA" %}IRMA · 통합 행정·복지 안내{% else %}{{ app_name }} · IRMA{% endif %}" />
+  <meta name="twitter:description" content="{{ app_tagline }}" />
+  <meta name="twitter:image" content="{{ absolute_base_url }}/static/og-image.jpg" />
+  <link rel="icon" type="image/png" href="{{ absolute_base_url }}/static/favicon.png" sizes="512x512" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #070a0f;
+      --bg-elev: #0d1219;
+      --bg-card: #101820;
+      --bg-panel: #141c26;
+      --cyan: #22d3ee;
+      --cyan-bright: #67e8f9;
+      --cyan-dim: #0891b2;
+      --glow: rgba(34, 211, 238, 0.45);
+      --glow-soft: rgba(34, 211, 238, 0.12);
+      --text: #e8f0f8;
+      --text-muted: #8da0b4;
+      --line: rgba(34, 211, 238, 0.22);
+      --user-bubble: linear-gradient(135deg, #164e63 0%, #0c4a6e 100%);
+      --bot-bubble: #1a2636;
+      --accent: #22d3ee;
+    }
+    * { box-sizing: border-box; }
+    html {
+      height: 100%;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+    body {
+      margin: 0;
+      font-family: "Noto Sans KR", "Exo 2", system-ui, sans-serif;
+      background: var(--bg-deep);
+      background-image:
+        radial-gradient(ellipse 120% 80% at 50% -20%, rgba(34, 211, 238, 0.08), transparent 50%),
+        radial-gradient(ellipse 60% 40% at 100% 50%, rgba(8, 145, 178, 0.06), transparent),
+        linear-gradient(180deg, #0a0e14 0%, #070a0f 100%);
+      color: var(--text);
+      min-height: 100%;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      padding-left: env(safe-area-inset-left, 0px);
+      padding-right: env(safe-area-inset-right, 0px);
+    }
+    .top-bar {
+      background: linear-gradient(105deg, #0c1520 0%, #0f1c2e 45%, #132a3d 100%);
+      color: #fff;
+      padding: max(0.75rem, env(safe-area-inset-top, 0px)) 1.25rem 0.75rem;
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 0 40px rgba(34, 211, 238, 0.06);
+      flex-shrink: 0;
+    }
+    .top-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      transition: max-width 0.45s ease;
+    }
+    .titles h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-family: "Exo 2", "Noto Sans KR", sans-serif;
+      text-shadow: 0 0 24px rgba(34, 211, 238, 0.25);
+    }
+    .titles p {
+      margin: 0.15rem 0 0;
+      font-size: 0.78rem;
+      line-height: 1.4;
+      color: var(--text-muted);
+      max-width: 36rem;
+    }
+    .wrap {
+      flex: 1;
+      min-height: 0;
+      max-width: 1040px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2rem 1rem max(2rem, env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      transition: max-width 0.45s ease;
+    }
+    .app-shell--dashboard .top-inner,
+    .app-shell--dashboard .wrap {
+      max-width: min(1240px, 100%);
+    }
+    .chat-card {
+      background: var(--bg-card);
+      border-radius: 16px;
+      box-shadow:
+        0 0 0 1px rgba(34, 211, 238, 0.12),
+        0 12px 48px rgba(0, 0, 0, 0.45),
+        0 0 80px rgba(34, 211, 238, 0.04);
+      border: 1px solid var(--line);
+      flex: 1;
+      display: flex;
+      flex-direction: row;
+      align-items: stretch;
+      min-height: min(58vh, 620px);
+      max-height: min(88vh, calc(100vh - 9rem), 960px);
+      overflow: hidden;
+      transition: max-height 0.45s ease, min-height 0.45s ease, box-shadow 0.45s ease;
+    }
+    .chat-card.chat-card--dashboard {
+      max-height: min(96vh, calc(100vh - 7rem), 1120px);
+      min-height: min(82vh, 900px);
+      box-shadow:
+        0 0 0 1px rgba(103, 232, 249, 0.18),
+        0 16px 56px rgba(0, 0, 0, 0.5),
+        0 0 100px rgba(34, 211, 238, 0.08);
+    }
+    /* min-height: 66vh 는 헤더·입력줄을 카드 밖으로 밀어 새 대화 버튼이 안 보일 수 있음 → flex 안에서만 채움 */
+    .chat-card--dashboard #messages {
+      min-height: 0;
+      flex: 1 1 auto;
+    }
+    /* 대시보드: 좌측 아바타 숨기고 본문만 넓게 */
+    .chat-card--dashboard .avatar-pane {
+      display: none;
+    }
+    .chat-card--dashboard .chat-main {
+      flex: 1;
+      width: 100%;
+      min-width: 0;
+    }
+    @supports (height: 100dvh) {
+      .chat-card {
+        max-height: min(88dvh, calc(100dvh - 9rem), 960px);
+      }
+      .chat-card.chat-card--dashboard {
+        max-height: min(96dvh, calc(100dvh - 7rem), 1120px);
+      }
+    }
+    .avatar-pane {
+      flex: 0 0 min(280px, 36vw);
+      min-width: 0;
+      position: relative;
+      background:
+        linear-gradient(165deg, rgba(34, 211, 238, 0.07) 0%, transparent 45%),
+        radial-gradient(ellipse 80% 50% at 50% 100%, rgba(8, 145, 178, 0.15), transparent 70%),
+        var(--bg-panel);
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 1rem 0.75rem 1rem;
+      gap: 0.75rem;
+      overflow: hidden;
+    }
+    .avatar-pane::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(34, 211, 238, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34, 211, 238, 0.03) 1px, transparent 1px);
+      background-size: 20px 20px;
+      pointer-events: none;
+      mask-image: linear-gradient(180deg, #000 40%, transparent 100%);
+    }
+    .avatar-stage {
+      position: relative;
+      width: 100%;
+      max-width: 220px;
+      min-height: 160px;
+      max-height: 280px;
+      aspect-ratio: 4 / 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .holo-ring {
+      position: absolute;
+      inset: -8%;
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      border-radius: 50%;
+      animation: holo-spin 14s linear infinite;
+      pointer-events: none;
+    }
+    .holo-ring::after {
+      content: "";
+      position: absolute;
+      inset: 12%;
+      border: 1px dashed rgba(34, 211, 238, 0.15);
+      border-radius: 50%;
+      animation: holo-spin 22s linear infinite reverse;
+    }
+    @keyframes holo-spin {
+      to { transform: rotate(360deg); }
+    }
+    .avatar-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      background: radial-gradient(ellipse 75% 65% at 50% 42%, rgba(34, 211, 238, 0.1), transparent 72%);
+      box-shadow:
+        0 0 32px var(--glow-soft),
+        inset 0 0 40px rgba(34, 211, 238, 0.06);
+      animation: avatar-float 5s ease-in-out infinite;
+    }
+    @keyframes avatar-float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    .avatar-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: 50% 100%;
+      display: block;
+      filter: saturate(1.02) contrast(1.02) drop-shadow(0 10px 32px rgba(34, 211, 238, 0.2));
+    }
+    .avatar-scan {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        transparent 0%,
+        rgba(34, 211, 238, 0.04) 48%,
+        rgba(34, 211, 238, 0.12) 50%,
+        rgba(34, 211, 238, 0.04) 52%,
+        transparent 100%
+      );
+      background-size: 100% 220%;
+      animation: holo-scan 4.5s ease-in-out infinite;
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+    @keyframes holo-scan {
+      0%, 100% { background-position: 0 0; }
+      50% { background-position: 0 100%; }
+    }
+    .avatar-pane.speaking .avatar-frame {
+      border-color: rgba(103, 232, 249, 0.55);
+      box-shadow:
+        0 0 48px rgba(34, 211, 238, 0.25),
+        0 0 80px rgba(34, 211, 238, 0.1),
+        inset 0 0 50px rgba(34, 211, 238, 0.1);
+      animation: avatar-float 2.2s ease-in-out infinite;
+    }
+    .avatar-pane.speaking .avatar-scan {
+      animation-duration: 1.4s;
+    }
+    .avatar-pane.speaking .holo-ring {
+      border-color: rgba(103, 232, 249, 0.4);
+    }
+    .avatar-status {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.68rem;
+      font-family: "Exo 2", sans-serif;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .avatar-status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cyan-dim);
+      box-shadow: 0 0 10px var(--cyan);
+      animation: status-pulse 2s ease-in-out infinite;
+    }
+    .avatar-pane.speaking .avatar-status-dot {
+      background: var(--cyan-bright);
+      animation: status-pulse 0.6s ease-in-out infinite;
+    }
+    @keyframes status-pulse {
+      0%, 100% { opacity: 0.85; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+    .avatar-meta {
+      text-align: center;
+      padding: 0 0.25rem;
+      z-index: 1;
+    }
+    .avatar-meta strong {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      font-family: "Exo 2", "Noto Sans KR", sans-serif;
+      color: var(--cyan-bright);
+      letter-spacing: 0.04em;
+      text-shadow: 0 0 20px var(--glow-soft);
+    }
+    .avatar-meta span {
+      display: block;
+      margin-top: 0.25rem;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+    @media (min-width: 901px) {
+      .avatar-pane {
+        min-width: 220px;
+      }
+    }
+    .chat-main {
+      flex: 1;
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-elev);
+    }
+    .chat-head {
+      flex-shrink: 0;
+      padding: 0.7rem 1rem 0.65rem;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.32) 0%, rgba(0, 0, 0, 0.14) 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .chat-head-eyebrow {
+      font-size: 0.62rem;
+      font-family: "Exo 2", sans-serif;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      opacity: 0.78;
+      margin: 0;
+      line-height: 1.2;
+    }
+    .chat-head-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem 0.75rem;
+    }
+    .chat-head-row .chips {
+      flex: 1 1 auto;
+      min-width: min(100%, 200px);
+    }
+    .btn-ghost--head {
+      flex-shrink: 0;
+    }
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--cyan);
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-ghost:hover {
+      background: rgba(34, 211, 238, 0.08);
+      box-shadow: 0 0 16px var(--glow-soft);
+    }
+    #messages {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 1rem 1rem 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      position: relative;
+      isolation: isolate;
+      scroll-behavior: smooth;
+    }
+    /* 투명 로고: contain 대비 세로 기준으로 키워 가로형 마크가 대화창에서 크게 보이게 */
+    #messages::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 100%;
+      height: min(104vh, 1020px);
+      max-height: 100%;
+      background-image: url("{{ absolute_base_url }}/static/irma-chat-mark.png");
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: auto min(198%, 102vh);
+      opacity: 0.038;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .chat-card--dashboard #messages::before {
+      height: min(112vh, 1120px);
+      max-height: 100%;
+      background-size: auto min(218%, 110vh);
+      opacity: 0.032;
+    }
+    #messages > * {
+      position: relative;
+      z-index: 1;
+    }
+    .msg {
+      max-width: 88%;
+      padding: 0.7rem 0.95rem;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .msg.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, #164e63 0%, #0c4a6e 100%);
+      color: #f0fdfa;
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      border-bottom-right-radius: 4px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    }
+    .msg.bot {
+      align-self: flex-start;
+      background: var(--bot-bubble);
+      color: var(--text);
+      border: 1px solid rgba(34, 211, 238, 0.12);
+      border-bottom-left-radius: 4px;
+    }
+    /* 홀로그램형 구조화 답변 (체크리스트·단계 등) */
+    .msg.bot.holo-msg {
+      max-width: min(96%, 720px);
+      width: 100%;
+      padding: 0.85rem 0.9rem;
+      background: linear-gradient(145deg, rgba(16, 28, 40, 0.92) 0%, rgba(12, 20, 32, 0.96) 100%);
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      box-shadow:
+        0 0 0 1px rgba(34, 211, 238, 0.06),
+        0 8px 40px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(103, 232, 249, 0.06);
+    }
+    .chat-card--dashboard .msg.bot.holo-msg {
+      max-width: 100%;
+      padding: 1rem 1.15rem 1.15rem;
+    }
+    .chat-card--dashboard .holo-msg-intro {
+      font-size: 0.96rem;
+    }
+    .chat-card--dashboard .holo-board {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+      gap: 1rem;
+    }
+    .chat-card--dashboard .holo-panel {
+      padding: 0.9rem 1rem 1rem;
+    }
+    .chat-card--dashboard .holo-panel-title {
+      font-size: 0.95rem;
+    }
+    .chat-card--dashboard .holo-check-item label,
+    .chat-card--dashboard .holo-step-text,
+    .chat-card--dashboard .holo-panel-body {
+      font-size: 0.9rem;
+    }
+    .holo-msg-intro {
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(34, 211, 238, 0.12);
+    }
+    .holo-msg-intro:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+    /* 박스 없음: 우선 안내 · 추가 확인 (리본/콜아웃) */
+    .holo-callout {
+      margin: 0.35rem 0 0.65rem;
+      padding: 0.7rem 1rem 0.75rem 1.1rem;
+      border-radius: 0 12px 12px 0;
+      position: relative;
+    }
+    .holo-callout::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.35rem;
+      bottom: 0.35rem;
+      width: 3px;
+      border-radius: 2px;
+      background: linear-gradient(180deg, var(--cyan-bright), var(--cyan-dim));
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.45);
+    }
+    .holo-callout--priority {
+      background: linear-gradient(100deg, rgba(34, 211, 238, 0.12) 0%, rgba(34, 211, 238, 0.02) 55%, transparent 100%);
+    }
+    .holo-callout--followup {
+      background: linear-gradient(100deg, rgba(251, 191, 36, 0.1) 0%, rgba(251, 191, 36, 0.03) 50%, transparent 100%);
+    }
+    .holo-callout--followup::before {
+      background: linear-gradient(180deg, #fde68a, #d97706);
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.35);
+    }
+    .holo-callout-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.4rem;
+      font-family: "Exo 2", "Noto Sans KR", sans-serif;
+    }
+    .holo-callout--priority .holo-callout-title {
+      color: var(--cyan-bright);
+      text-shadow: 0 0 14px var(--glow-soft);
+    }
+    .holo-callout--followup .holo-callout-title {
+      color: #fcd34d;
+    }
+    .holo-callout-body {
+      font-size: 0.88rem;
+      line-height: 1.58;
+      color: var(--text);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    /* DB 외 웹 보충(답변 하단 --- / ## 더 찾아본 내용): 본문과 분리·접기 */
+    .web-supplement {
+      margin-top: 0.85rem;
+      border-radius: 12px;
+      border: 1px solid rgba(167, 139, 250, 0.28);
+      background: linear-gradient(
+        145deg,
+        rgba(139, 92, 246, 0.09) 0%,
+        rgba(30, 27, 45, 0.55) 48%,
+        rgba(15, 23, 42, 0.65) 100%
+      );
+      box-shadow: 0 0 24px rgba(139, 92, 246, 0.06);
+      overflow: hidden;
+    }
+    .web-supplement-toggle {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem 0.65rem;
+      padding: 0.7rem 0.95rem;
+      margin: 0;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+      transition: background 0.2s ease;
+    }
+    .web-supplement-toggle:hover {
+      background: rgba(139, 92, 246, 0.1);
+    }
+    .web-supplement-toggle-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      font-family: "Exo 2", "Noto Sans KR", sans-serif;
+      letter-spacing: 0.03em;
+      color: #ddd6fe;
+    }
+    .web-supplement-toggle-hint {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      flex: 1 1 auto;
+      min-width: 8rem;
+    }
+    .web-supplement-chevron {
+      flex-shrink: 0;
+      width: 1.5rem;
+      height: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      background: rgba(139, 92, 246, 0.15);
+      color: #c4b5fd;
+      font-size: 0.55rem;
+      line-height: 1;
+      transition: transform 0.22s ease, background 0.2s ease;
+    }
+    .web-supplement--open .web-supplement-chevron {
+      transform: rotate(180deg);
+      background: rgba(139, 92, 246, 0.22);
+    }
+    .web-supplement-panel {
+      padding: 0 0.95rem 0.9rem;
+      font-size: 0.84rem;
+      line-height: 1.58;
+      color: #cbd5e1;
+      white-space: pre-wrap;
+      word-break: break-word;
+      border-top: 1px solid rgba(139, 92, 246, 0.18);
+    }
+    .web-supplement-panel strong {
+      font-weight: 600;
+      color: #ede9fe;
+    }
+    .web-supplement-link {
+      color: #a5b4fc;
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+      word-break: break-all;
+    }
+    .web-supplement-link:hover {
+      color: #c7d2fe;
+    }
+    .web-supplement-panel[hidden] {
+      display: none;
+    }
+    .holo-board {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+      gap: 0.75rem;
+      align-items: start;
+    }
+    .holo-panel {
+      position: relative;
+      border-radius: 12px;
+      padding: 0.75rem 0.85rem 0.85rem;
+      background:
+        linear-gradient(165deg, rgba(34, 211, 238, 0.07) 0%, transparent 42%),
+        rgba(8, 16, 28, 0.65);
+      border: 1px solid rgba(34, 211, 238, 0.22);
+      box-shadow:
+        0 0 24px rgba(34, 211, 238, 0.06),
+        inset 0 0 32px rgba(34, 211, 238, 0.03);
+      overflow: hidden;
+    }
+    .holo-panel-scan {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        transparent 40%,
+        rgba(103, 232, 249, 0.04) 50%,
+        transparent 60%
+      );
+      background-size: 100% 180%;
+      animation: holo-scan 3.2s ease-in-out infinite;
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+    .holo-panel-head {
+      position: relative;
+      z-index: 1;
+      margin-bottom: 0.55rem;
+    }
+    .holo-panel-tag {
+      display: block;
+      font-family: "Exo 2", sans-serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.22em;
+      color: var(--cyan);
+      opacity: 0.85;
+      margin-bottom: 0.2rem;
+    }
+    .holo-panel-title {
+      margin: 0;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--cyan-bright);
+      text-shadow: 0 0 18px var(--glow-soft);
+    }
+    .holo-panel-body {
+      position: relative;
+      z-index: 1;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      color: var(--text);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .holo-checklist {
+      position: relative;
+      z-index: 1;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .holo-check-item {
+      margin: 0 0 0.45rem;
+      padding: 0.4rem 0.5rem;
+      border-radius: 8px;
+      background: rgba(34, 211, 238, 0.05);
+      border: 1px solid rgba(34, 211, 238, 0.1);
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .holo-check-item:hover {
+      border-color: rgba(103, 232, 249, 0.25);
+      background: rgba(34, 211, 238, 0.08);
+    }
+    .holo-check-item label {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      cursor: pointer;
+      font-size: 0.86rem;
+      line-height: 1.45;
+      color: var(--text);
+    }
+    .holo-check-item input[type="checkbox"] {
+      margin-top: 0.2rem;
+      width: 1rem;
+      height: 1rem;
+      accent-color: var(--cyan);
+      flex-shrink: 0;
+    }
+    .holo-check-item input:checked + span {
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+    .holo-check-item label span.item-text {
+      flex: 1;
+    }
+    .holo-check-group {
+      margin: 0 0 0.55rem;
+      padding: 0.5rem 0.55rem 0.45rem;
+      border-radius: 10px;
+      background: rgba(34, 211, 238, 0.06);
+      border: 1px solid rgba(34, 211, 238, 0.14);
+    }
+    .holo-check-group-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--cyan-bright);
+      margin: 0 0 0.4rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid rgba(34, 211, 238, 0.15);
+    }
+    .holo-check-sub {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .holo-check-sub .holo-check-item {
+      margin-bottom: 0.35rem;
+      padding: 0.35rem 0.45rem;
+    }
+    .holo-check-sub .holo-check-item:last-child {
+      margin-bottom: 0;
+    }
+    .holo-steps {
+      position: relative;
+      z-index: 1;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      counter-reset: holo-step;
+    }
+    .holo-step {
+      display: flex;
+      gap: 0.65rem;
+      margin: 0 0 0.55rem;
+      padding-left: 0.25rem;
+    }
+    .holo-step-num {
+      flex-shrink: 0;
+      width: 1.65rem;
+      height: 1.65rem;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Exo 2", sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--bg-deep);
+      background: linear-gradient(145deg, var(--cyan-bright), var(--cyan-dim));
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.35);
+    }
+    .holo-step-text {
+      flex: 1;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      padding-top: 0.12rem;
+    }
+    .holo-panel--checklist {
+      border-color: rgba(103, 232, 249, 0.32);
+      box-shadow:
+        0 0 32px rgba(34, 211, 238, 0.1),
+        inset 0 0 40px rgba(34, 211, 238, 0.04);
+    }
+    .holo-panel--steps .holo-panel-tag {
+      color: var(--cyan-bright);
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      padding: 0;
+      margin: 0;
+    }
+    .chip {
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 0.48rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      background: linear-gradient(
+        155deg,
+        rgba(34, 211, 238, 0.1) 0%,
+        rgba(8, 145, 178, 0.05) 100%
+      );
+      color: var(--text);
+      cursor: pointer;
+      font-family: inherit;
+      line-height: 1.35;
+      box-shadow:
+        inset 0 1px 0 rgba(103, 232, 249, 0.08),
+        0 1px 2px rgba(0, 0, 0, 0.2);
+      transition:
+        border-color 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease,
+        color 0.2s ease,
+        transform 0.15s ease;
+    }
+    .chip:hover {
+      border-color: rgba(103, 232, 249, 0.55);
+      background: linear-gradient(
+        155deg,
+        rgba(34, 211, 238, 0.18) 0%,
+        rgba(8, 145, 178, 0.1) 100%
+      );
+      color: var(--cyan-bright);
+      box-shadow:
+        inset 0 1px 0 rgba(103, 232, 249, 0.12),
+        0 0 22px rgba(34, 211, 238, 0.14);
+      transform: translateY(-1px);
+    }
+    .chip:active {
+      transform: translateY(0);
+    }
+    .chip:focus-visible {
+      outline: none;
+      box-shadow:
+        0 0 0 2px var(--bg-deep),
+        0 0 0 4px rgba(34, 211, 238, 0.45);
+    }
+    .chip,
+    .btn-send,
+    .btn-ghost,
+    .candidate-pick-btn,
+    .web-supplement-toggle,
+    .btn-enter-chat {
+      touch-action: manipulation;
+    }
+    .bot-reply-cluster {
+      align-self: flex-start;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      max-width: min(96%, 720px);
+      width: 100%;
+    }
+    .bot-reply-cluster--candidates .msg.bot:not(.candidate-reply-plain) {
+      padding: 0;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      max-width: 100%;
+    }
+    .candidate-plain-eyebrow {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(103, 232, 249, 0.82);
+      margin: 0 0 0.25rem;
+    }
+    .bot-reply-cluster--candidates .msg.bot.candidate-reply-plain,
+    .holo-msg-intro.candidate-reply-plain {
+      padding: 0.8rem 1rem;
+      border-radius: 12px;
+      background: linear-gradient(
+        165deg,
+        rgba(12, 42, 58, 0.42) 0%,
+        rgba(8, 22, 36, 0.78) 100%
+      );
+      border: 1px solid rgba(34, 211, 238, 0.22);
+      box-shadow:
+        inset 0 1px 0 rgba(103, 232, 249, 0.06),
+        0 6px 24px rgba(0, 0, 0, 0.22);
+      line-height: 1.68;
+      font-size: 0.9rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-width: 100%;
+      color: var(--text);
+    }
+    .chat-card--dashboard .bot-reply-cluster {
+      max-width: 100%;
+    }
+    .candidate-turn-shell {
+      border-radius: 14px;
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      background: linear-gradient(
+        165deg,
+        rgba(12, 42, 58, 0.55) 0%,
+        rgba(8, 22, 36, 0.88) 45%,
+        rgba(10, 18, 28, 0.92) 100%
+      );
+      box-shadow:
+        0 0 0 1px rgba(0, 0, 0, 0.35),
+        0 10px 40px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(103, 232, 249, 0.08);
+      padding: 0.95rem 1rem 1rem;
+      overflow: hidden;
+    }
+    .candidate-turn-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.7rem;
+      border-bottom: 1px solid rgba(34, 211, 238, 0.18);
+    }
+    .candidate-turn-icon {
+      flex-shrink: 0;
+      width: 2.1rem;
+      height: 2.1rem;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      line-height: 1;
+      background: linear-gradient(
+        145deg,
+        rgba(34, 211, 238, 0.22) 0%,
+        rgba(8, 145, 178, 0.12) 100%
+      );
+      border: 1px solid rgba(103, 232, 249, 0.35);
+      box-shadow: 0 0 20px rgba(34, 211, 238, 0.12);
+    }
+    .candidate-turn-head-text {
+      min-width: 0;
+      flex: 1;
+    }
+    .candidate-turn-eyebrow {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(103, 232, 249, 0.75);
+      margin-bottom: 0.2rem;
+    }
+    .candidate-turn-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+      margin: 0;
+    }
+    .candidate-turn-intro-extra {
+      margin-top: 0.45rem;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .candidate-item-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .candidate-item {
+      display: flex;
+      gap: 0.55rem;
+      align-items: flex-start;
+      padding: 0.55rem 0.65rem;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid rgba(34, 211, 238, 0.12);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .candidate-item:nth-child(even) {
+      background: rgba(34, 211, 238, 0.04);
+    }
+    .candidate-item:hover {
+      border-color: rgba(103, 232, 249, 0.28);
+      background: rgba(34, 211, 238, 0.07);
+    }
+    .candidate-item-num {
+      flex-shrink: 0;
+      min-width: 1.65rem;
+      height: 1.65rem;
+      margin-top: 0.08rem;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--bg-deep);
+      background: linear-gradient(145deg, #67e8f9 0%, #22d3ee 55%, #0891b2 100%);
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.35);
+    }
+    .candidate-item-body {
+      flex: 1;
+      min-width: 0;
+      font-size: 0.84rem;
+      line-height: 1.52;
+      color: var(--text);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .candidate-turn-footer {
+      margin-top: 0.85rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed rgba(34, 211, 238, 0.22);
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: rgba(226, 232, 240, 0.88);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .msg.bot .candidate-turn-shell {
+      margin: 0;
+    }
+    .candidate-pick-section {
+      margin-top: 0.15rem;
+    }
+    .candidate-pick-section-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: rgba(103, 232, 249, 0.8);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .candidate-pick-section-label::before {
+      content: "";
+      width: 3px;
+      height: 0.85rem;
+      border-radius: 2px;
+      background: linear-gradient(180deg, #67e8f9, #0891b2);
+    }
+    .candidate-select-bar {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+    }
+    @media (min-width: 520px) {
+      .candidate-select-bar:not(.candidate-select-bar--many) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .candidate-select-bar--many {
+      grid-template-columns: 1fr;
+    }
+    .candidate-select-bar--many .candidate-pick-btn {
+      min-height: 3.35rem;
+      padding: 0.62rem 0.75rem 0.62rem 0.6rem;
+    }
+    .candidate-select-bar--many .candidate-pick-title {
+      -webkit-line-clamp: 4;
+    }
+    .candidate-pick-btn {
+      font-size: 0.8rem;
+      font-weight: 500;
+      font-family: inherit;
+      text-align: left;
+      padding: 0.55rem 0.65rem 0.55rem 0.55rem;
+      border-radius: 12px;
+      border: 1px solid rgba(34, 211, 238, 0.42);
+      background: linear-gradient(
+        155deg,
+        rgba(18, 52, 68, 0.75) 0%,
+        rgba(10, 24, 38, 0.92) 100%
+      );
+      color: var(--text);
+      cursor: pointer;
+      width: 100%;
+      min-height: 3.15rem;
+      line-height: 1.35;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      transition:
+        border-color 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.12s ease;
+    }
+    .candidate-pick-btn:hover {
+      border-color: rgba(103, 232, 249, 0.65);
+      background: linear-gradient(
+        155deg,
+        rgba(34, 211, 238, 0.18) 0%,
+        rgba(8, 60, 80, 0.55) 100%
+      );
+      box-shadow:
+        0 0 0 1px rgba(34, 211, 238, 0.12),
+        0 8px 28px rgba(0, 0, 0, 0.35),
+        0 0 32px rgba(34, 211, 238, 0.14);
+      transform: translateY(-2px);
+    }
+    .candidate-pick-btn:active {
+      transform: translateY(0);
+    }
+    .candidate-pick-btn:focus-visible {
+      outline: none;
+      box-shadow:
+        0 0 0 2px var(--bg-deep),
+        0 0 0 4px rgba(34, 211, 238, 0.45);
+    }
+    .candidate-pick-num {
+      flex-shrink: 0;
+      width: 1.85rem;
+      height: 1.85rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--bg-deep);
+      background: linear-gradient(145deg, #a5f3fc 0%, #22d3ee 45%, #0e7490 100%);
+      box-shadow: 0 0 16px rgba(34, 211, 238, 0.4);
+    }
+    .candidate-pick-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      text-align: left;
+    }
+    .candidate-pick-title {
+      font-weight: 650;
+      color: var(--cyan-bright);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .candidate-pick-sub {
+      font-size: 0.72rem;
+      font-weight: 400;
+      line-height: 1.4;
+      color: var(--text-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .candidate-pick-hint {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: rgba(103, 232, 249, 0.55);
+      margin-top: 0.1rem;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .candidate-pick-btn,
+      .candidate-item {
+        transition: none;
+      }
+      .candidate-pick-btn:hover {
+        transform: none;
+      }
+    }
+    .composer {
+      flex-shrink: 0;
+      padding: 0.85rem 1rem 1rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      gap: 0.55rem;
+      align-items: flex-end;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0.22) 100%);
+    }
+    .composer textarea {
+      flex: 1;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.9rem;
+      font-family: inherit;
+      resize: none;
+      min-height: 44px;
+      max-height: 120px;
+      background: var(--bg-panel);
+      color: var(--text);
+    }
+    .composer textarea::placeholder { color: var(--text-muted); opacity: 0.85; }
+    .composer textarea:focus {
+      outline: none;
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.2);
+    }
+    .btn-send {
+      background: linear-gradient(145deg, var(--cyan-dim), #0e7490);
+      color: #f0fdfa;
+      border: none;
+      border-radius: 12px;
+      padding: 0.65rem 1.35rem;
+      font-weight: 700;
+      font-size: 0.92rem;
+      line-height: 1.2;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      font-family: inherit;
+      min-width: 5.25rem;
+      min-height: 2.75rem;
+      flex-shrink: 0;
+      box-sizing: border-box;
+      box-shadow: 0 0 20px rgba(34, 211, 238, 0.25);
+    }
+    .btn-send:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
+    .btn-send:hover:not(:disabled) {
+      filter: brightness(1.08);
+      box-shadow: 0 0 28px rgba(34, 211, 238, 0.35);
+    }
+    footer {
+      display: grid;
+      grid-template-columns: minmax(11rem, 22vw) 1fr;
+      gap: 0.5rem 1.25rem;
+      align-items: end;
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      padding: 0.75rem 1rem max(1.25rem, env(safe-area-inset-bottom, 0px));
+      line-height: 1.5;
+      max-width: 1040px;
+      margin: 0 auto;
+      width: 100%;
+      flex-shrink: 0;
+    }
+    .app-shell--dashboard footer {
+      max-width: min(1240px, 100%);
+    }
+    .footer-revision {
+      justify-self: start;
+      font-size: 0.68rem;
+      line-height: 1.4;
+      color: var(--cyan-bright);
+      text-align: left;
+      text-shadow: 0 0 14px var(--glow-soft);
+      max-width: 20rem;
+    }
+    .footer-revision--empty {
+      color: var(--text-muted);
+      text-shadow: none;
+      font-size: 0.64rem;
+    }
+    .footer-revision-line {
+      display: block;
+      margin-bottom: 0.28em;
+    }
+    .footer-revision-line:last-child {
+      margin-bottom: 0;
+    }
+    @media (max-width: 640px) {
+      footer {
+        grid-template-columns: 1fr;
+        text-align: left;
+      }
+      .footer-revision {
+        max-width: 100%;
+        order: -1;
+      }
+      .footer-main {
+        text-align: left;
+      }
+    }
+    .footer-main {
+      min-width: 0;
+    }
+    .typing {
+      flex-shrink: 0;
+      font-size: 0.8rem;
+      color: var(--cyan);
+      padding: 0 1rem;
+      display: none;
+      font-family: "Exo 2", "Noto Sans KR", sans-serif;
+      text-shadow: 0 0 12px var(--glow-soft);
+      animation: typing-shimmer 1.2s ease-in-out infinite;
+    }
+    @keyframes typing-shimmer {
+      0%, 100% { opacity: 0.75; }
+      50% { opacity: 1; }
+    }
+    .typing.on { display: block; }
+    @media (max-width: 900px) {
+      .wrap {
+        padding: 0.85rem max(0.65rem, env(safe-area-inset-left, 0px))
+          max(0.85rem, env(safe-area-inset-bottom, 0px))
+          max(0.65rem, env(safe-area-inset-right, 0px));
+        gap: 0.55rem;
+      }
+      .top-inner {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+      .titles h1 {
+        font-size: 1rem;
+      }
+      .titles p {
+        font-size: 0.72rem;
+        max-width: 100%;
+      }
+      .chat-card {
+        flex: 1;
+        min-height: 0;
+        flex-direction: column;
+        max-height: none;
+        border-radius: 12px;
+      }
+      .chat-card.chat-card--dashboard {
+        min-height: 0;
+        max-height: none;
+      }
+      .chat-card--dashboard #messages {
+        min-height: min(36vh, 280px);
+      }
+      .chat-card--dashboard .avatar-pane {
+        display: none !important;
+      }
+      .chat-card--dashboard .holo-board {
+        grid-template-columns: 1fr;
+      }
+      .avatar-pane {
+        flex: 0 0 auto;
+        flex-direction: row;
+        min-width: 0;
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+        padding: 0.75rem 1rem;
+        gap: 1rem;
+        align-items: center;
+      }
+      .avatar-stage {
+        max-width: 120px;
+        aspect-ratio: 1;
+        flex-shrink: 0;
+      }
+      .holo-ring { inset: -6%; }
+      .avatar-meta {
+        text-align: left;
+      }
+      .chat-head {
+        padding: 0.55rem 0.75rem 0.5rem;
+      }
+      .chat-head-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .btn-ghost--head {
+        align-self: flex-end;
+      }
+      .chat-head-row .chips {
+        min-width: 0;
+      }
+      .chip {
+        min-width: 0;
+        max-width: 100%;
+      }
+      #messages {
+        padding: 0.65rem 0.75rem 0.6rem;
+      }
+      .msg {
+        max-width: 100%;
+        font-size: 0.88rem;
+        padding: 0.6rem 0.8rem;
+      }
+      .msg.bot.holo-msg {
+        max-width: 100%;
+        padding: 0.75rem 0.8rem;
+      }
+      .bot-reply-cluster {
+        max-width: 100%;
+      }
+      .bot-reply-cluster--candidates .msg.bot.candidate-reply-plain,
+      .holo-msg-intro.candidate-reply-plain {
+        padding: 0.65rem 0.8rem;
+        font-size: 0.86rem;
+      }
+      .composer {
+        padding: 0.65rem 0.75rem max(0.75rem, env(safe-area-inset-bottom, 0px));
+        gap: 0.45rem;
+        align-items: flex-end;
+      }
+      .composer textarea {
+        min-width: 0;
+        width: 100%;
+        font-size: 16px;
+      }
+      .btn-send {
+        min-width: 4.5rem;
+        padding: 0.6rem 1rem;
+        font-size: 0.88rem;
+      }
+      .holo-callout {
+        padding: 0.6rem 0.85rem 0.65rem 0.95rem;
+      }
+      .holo-panel {
+        padding: 0.65rem 0.75rem 0.8rem;
+        min-width: 0;
+      }
+    }
+    @media (max-width: 480px) {
+      .chips {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .chip {
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+      }
+    }
+
+    /* —— 랜딩 인트로 (홀로그램 → 아바타 → 인사 → 채팅) —— */
+    .app-shell {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.65s ease;
+    }
+    body.intro-done .app-shell {
+      opacity: 1;
+      pointer-events: auto;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 100%;
+    }
+    .intro-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 3000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: max(1.5rem, env(safe-area-inset-top, 0px))
+        max(1.5rem, env(safe-area-inset-right, 0px))
+        max(1.5rem, env(safe-area-inset-bottom, 0px))
+        max(1.5rem, env(safe-area-inset-left, 0px));
+      background: radial-gradient(ellipse 100% 80% at 50% 20%, rgba(34, 211, 238, 0.12), transparent 55%),
+        radial-gradient(ellipse 70% 50% at 80% 80%, rgba(8, 145, 178, 0.08), transparent),
+        var(--bg-deep);
+      transition: opacity 0.55s ease, visibility 0.55s;
+    }
+    .intro-splash--hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .intro-holo-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(34, 211, 238, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34, 211, 238, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      animation: intro-grid-drift 20s linear infinite;
+      mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 20%, transparent 75%);
+    }
+    @keyframes intro-grid-drift {
+      from { background-position: 0 0; }
+      to { background-position: 48px 48px; }
+    }
+    .intro-holo-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(34, 211, 238, 0.04) 2px,
+        rgba(34, 211, 238, 0.04) 4px
+      );
+      animation: intro-holo-pulse 2.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes intro-holo-pulse {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 0.85; }
+    }
+    .intro-noise {
+      position: absolute;
+      inset: 0;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+    .intro-content {
+      position: relative;
+      z-index: 2;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+    }
+    .intro-brand {
+      margin: 0 auto 1.1rem;
+      max-width: min(320px, 88vw);
+      opacity: 0;
+      animation: intro-fade-in 0.8s ease 0.2s forwards;
+    }
+    .intro-brand-title {
+      margin: 0;
+      font-family: "Exo 2", "Noto Sans KR", sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.5rem, 5vw, 1.85rem);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text);
+      text-align: center;
+      text-shadow: 0 0 24px var(--glow-soft);
+    }
+    .intro-brand-sub {
+      margin: 0.55rem 0 0;
+      font-family: "Exo 2", "Noto Sans KR", sans-serif;
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      line-height: 1.45;
+      text-transform: none;
+      color: var(--cyan-bright);
+      text-align: center;
+      text-shadow: 0 0 20px var(--glow-soft);
+    }
+    @keyframes intro-fade-in {
+      to { opacity: 1; }
+    }
+    .intro-avatar-wrap {
+      position: relative;
+      width: min(280px, 72vw);
+      margin: 0 auto 1.25rem;
+      min-height: 220px;
+      aspect-ratio: 3 / 4;
+    }
+    .intro-ring {
+      position: absolute;
+      inset: -10%;
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      border-radius: 50%;
+      animation: holo-spin 12s linear infinite;
+      opacity: 0;
+      transition: opacity 0.5s;
+    }
+    .intro-splash--avatar .intro-ring {
+      opacity: 1;
+    }
+    .intro-avatar-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(103, 232, 249, 0.45);
+      background: radial-gradient(ellipse 70% 60% at 50% 40%, rgba(34, 211, 238, 0.12), transparent 70%);
+      box-shadow:
+        0 0 60px rgba(34, 211, 238, 0.2),
+        inset 0 0 50px rgba(34, 211, 238, 0.08);
+      opacity: 0;
+      transform: scale(0.72) translateY(32px);
+      filter: blur(18px) brightness(1.35);
+    }
+    .intro-splash--avatar .intro-avatar-inner {
+      animation: intro-materialize 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes intro-materialize {
+      0% {
+        opacity: 0;
+        transform: scale(0.72) translateY(32px);
+        filter: blur(18px) brightness(1.35);
+      }
+      55% {
+        opacity: 1;
+        transform: scale(1.04) translateY(-6px);
+        filter: blur(0) brightness(1.05);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        filter: blur(0) brightness(1);
+      }
+    }
+    /* float 단계에서 materialize 애니메이션을 덮어쓰면 opacity/filter가 초기값(0, blur)으로 돌아가 이미지가 사라짐 → 고정 */
+    .intro-splash--float .intro-avatar-inner {
+      opacity: 1;
+      filter: none;
+      animation: intro-float 5.5s ease-in-out infinite;
+    }
+    @keyframes intro-float {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-10px) scale(1.01); }
+    }
+    .intro-avatar-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: 50% 100%;
+      display: block;
+      filter: drop-shadow(0 12px 36px rgba(34, 211, 238, 0.22));
+    }
+    .intro-avatar-inner .intro-scan {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        transparent 35%,
+        rgba(34, 211, 238, 0.15) 50%,
+        transparent 65%
+      );
+      background-size: 100% 200%;
+      animation: holo-scan 2.8s ease-in-out infinite;
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+    .intro-greeting {
+      min-height: 4.6em;
+      margin: 0 0 1.25rem;
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: var(--text);
+      text-align: center;
+      white-space: pre-line;
+    }
+    .intro-greeting::after {
+      content: "";
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      margin-left: 2px;
+      background: var(--cyan-bright);
+      vertical-align: -0.15em;
+      animation: intro-caret 0.85s step-end infinite;
+      opacity: 0;
+    }
+    .intro-splash--typing .intro-greeting::after {
+      opacity: 1;
+    }
+    .intro-splash--typing-done .intro-greeting::after {
+      display: none;
+    }
+    @keyframes intro-caret {
+      50% { opacity: 0; }
+    }
+    .btn-enter-chat {
+      background: linear-gradient(145deg, var(--cyan-dim), #0e7490);
+      color: #f0fdfa;
+      border: 1px solid rgba(103, 232, 249, 0.35);
+      border-radius: 12px;
+      padding: 0.75rem 1.75rem;
+      font-weight: 700;
+      font-size: 0.92rem;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 0 28px rgba(34, 211, 238, 0.25);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.4s, transform 0.4s;
+    }
+    .btn-enter-chat:not(:disabled) {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .btn-enter-chat:disabled {
+      cursor: not-allowed;
+      filter: grayscale(0.3);
+      opacity: 0.35;
+    }
+    .btn-enter-chat:hover:not(:disabled) {
+      filter: brightness(1.08);
+      box-shadow: 0 0 36px rgba(34, 211, 238, 0.35);
+    }
+    .intro-skip {
+      position: absolute;
+      bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+      right: max(1rem, env(safe-area-inset-right, 0px));
+      z-index: 3;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      cursor: pointer;
+      text-decoration: underline;
+      font-family: inherit;
+    }
+    .intro-skip:hover {
+      color: var(--cyan-bright);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #messages {
+        scroll-behavior: auto;
+      }
+      .chip {
+        transition: none;
+      }
+      .chip:hover,
+      .chip:active {
+        transform: none;
+      }
+      .web-supplement-chevron {
+        transition: none;
+      }
+      .intro-holo-bg,
+      .intro-holo-bg::after,
+      .intro-ring,
+      .intro-avatar-inner .intro-scan,
+      .intro-greeting::after,
+      .holo-panel-scan {
+        animation: none !important;
+      }
+      .intro-avatar-inner {
+        filter: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .intro-splash--avatar .intro-avatar-inner {
+        animation: none !important;
+      }
+      .intro-splash--float .intro-avatar-inner {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="intro-splash" id="introSplash" role="dialog" aria-modal="true" aria-labelledby="introBrandTitle">
+    <div class="intro-holo-bg" aria-hidden="true"></div>
+    <div class="intro-noise" aria-hidden="true"></div>
+    <div class="intro-content">
+      <div class="intro-brand" aria-label="IRMA 통합 행정·복지 안내">
+        <p class="intro-brand-title" id="introBrandTitle">IRMA</p>
+        <p class="intro-brand-sub">{{ app_tagline }}</p>
+      </div>
+      <div class="intro-avatar-wrap">
+        <div class="intro-ring" aria-hidden="true"></div>
+        <div class="intro-avatar-inner" id="introAvatarInner">
+          <img src="{{ absolute_base_url }}/static/avatar-host.png" width="408" height="612" alt="" decoding="async" />
+          <div class="intro-scan" aria-hidden="true"></div>
+        </div>
+      </div>
+      <p class="intro-greeting" id="introGreeting" aria-live="polite"></p>
+      <button type="button" class="btn-enter-chat" id="btnEnterChat" disabled>대화 채널 열기</button>
+    </div>
+    <button type="button" class="intro-skip" id="btnSkipIntro">건너뛰기</button>
+  </div>
+
+  <div class="app-shell" id="appShell">
+  <header class="top-bar">
+    <div class="top-inner">
+      <div class="titles">
+        <h1>{{ app_name }}</h1>
+        <p>{{ app_tagline }}</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="chat-card" id="chatCard">
+      <aside class="avatar-pane" id="avatarPane" aria-label="IRMA 통합 행정·복지 안내">
+        <div class="avatar-stage">
+          <div class="holo-ring" aria-hidden="true"></div>
+          <div class="avatar-frame">
+            <img
+              src="{{ absolute_base_url }}/static/avatar-host.png"
+              width="408"
+              height="612"
+              alt="IRMA 통합 안내"
+              decoding="async"
+            />
+            <div class="avatar-scan" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="avatar-status" aria-live="polite">
+          <span class="avatar-status-dot" aria-hidden="true"></span>
+          <span id="avatarStatusText">온라인</span>
+        </div>
+        <div class="avatar-meta">
+          <strong>{{ app_name }}</strong>
+          <span>통합 행정·복지 안내</span>
+        </div>
+      </aside>
+      <div class="chat-main">
+        <div class="chat-head">
+          <p class="chat-head-eyebrow">예시 질문</p>
+          <div class="chat-head-row">
+            <div class="chips" id="chips" role="group" aria-label="예시 질문">
+              <button type="button" class="chip" data-q="운전면허증 재발급 방법 알려주세요.">운전면허증 재발급</button>
+              <button type="button" class="chip" data-q="서울 사는 청년인데, 청년 지원금 받을 수 있나요?">청년 지원금</button>
+              <button type="button" class="chip" data-q="신혼 부부인데, 혼인 신고 하는 방법 알려주세요.">혼인 신고 방법</button>
+            </div>
+            <button type="button" class="btn-ghost btn-ghost--head" id="btnNew">새 대화</button>
+          </div>
+        </div>
+        <div id="messages"></div>
+        <div class="typing" id="typing">답변을 준비하고 있습니다…</div>
+        <div class="composer">
+          <textarea
+            id="input"
+            rows="2"
+            placeholder="궁금한 민원이나 지원·복지 정보를 입력해 주세요."
+            maxlength="8000"
+            autocomplete="off"
+            autocorrect="off"
+            spellcheck="false"
+            data-gramm="false"
+            data-gramm_editor="false"
+            data-enable-grammarly="false"
+          ></textarea>
+          <button type="button" class="btn-send" id="send">전송</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span
+      class="footer-revision{% if not code_develop_at and not code_irma_web_at %} footer-revision--empty{% endif %}"
+    >{% if code_develop_at %}<span class="footer-revision-line" title="develop과의 공통 조상(merge-base) 커밋의 Git 커밋 시각·해시">develop 기준 {{ code_develop_at }}</span>{% endif %}{% if code_irma_web_at %}<span class="footer-revision-line" title="irma-web 브랜치 HEAD 커밋의 Git 커밋 시각·해시">irma-web 배포 {{ code_irma_web_at }}</span>{% endif %}{% if not code_develop_at and not code_irma_web_at %}반영 시각 없음{% endif %}</span>
+    <div class="footer-main">
+      IRMA · 통합 행정·복지 안내<br />
+      안내 내용은 참고용이며, 실제 신청 및 처리 기준은 관할 기관의 최신 안내를 확인해 주세요.<br />
+      추가 문의는 해당 기관 담당 부서에 연락해 주세요.
+    </div>
+  </footer>
+  </div>
+
+  <script>
+    const messages = document.getElementById("messages");
+    const chatCard = document.getElementById("chatCard");
+    const appShell = document.getElementById("appShell");
+    const input = document.getElementById("input");
+    const send = document.getElementById("send");
+    const typing = document.getElementById("typing");
+    const btnNew = document.getElementById("btnNew");
+    const avatarPane = document.getElementById("avatarPane");
+    const avatarStatusText = document.getElementById("avatarStatusText");
+    const introSplash = document.getElementById("introSplash");
+    const introGreeting = document.getElementById("introGreeting");
+    const btnEnterChat = document.getElementById("btnEnterChat");
+    const btnSkipIntro = document.getElementById("btnSkipIntro");
+
+    const INTRO_GREETING =
+      "안녕하세요. IRMA 통합 행정·복지 안내입니다.\n\n" +
+      "민원 처리 절차와 지원·복지 제도를 함께 안내합니다.\n" +
+      "아래 버튼을 눌러 상담을 시작해 주세요.";
+
+    const CHAT_SEED_MESSAGE =
+      "궁금한 민원이나 지원·복지 정보를 입력해 주세요. 예시 질문을 누르면 바로 대화를 시작할 수 있습니다.";
+
+    function typeIntroText(el, text, onDone) {
+      el.textContent = "";
+      let i = 0;
+      const step = () => {
+        if (i < text.length) {
+          el.textContent += text.charAt(i);
+          i += 1;
+          window.setTimeout(step, 26);
+        } else onDone();
+      };
+      step();
+    }
+
+    function openChatFromIntro() {
+      introSplash.classList.add("intro-splash--hide");
+      document.body.classList.add("intro-done");
+      if (messages.children.length === 0) {
+        append("bot", CHAT_SEED_MESSAGE);
+      }
+      window.setTimeout(() => input.focus(), 120);
+    }
+
+    function runIntroSequence() {
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduced) {
+        introSplash.classList.add("intro-splash--avatar", "intro-splash--float", "intro-splash--typing-done");
+        introGreeting.textContent = INTRO_GREETING;
+        btnEnterChat.disabled = false;
+        return;
+      }
+      window.setTimeout(() => introSplash.classList.add("intro-splash--avatar"), 500);
+      window.setTimeout(() => introSplash.classList.add("intro-splash--float"), 500 + 1300);
+      window.setTimeout(() => {
+        introSplash.classList.add("intro-splash--typing");
+        typeIntroText(introGreeting, INTRO_GREETING, () => {
+          introSplash.classList.remove("intro-splash--typing");
+          introSplash.classList.add("intro-splash--typing-done");
+          btnEnterChat.disabled = false;
+          btnEnterChat.focus();
+        });
+      }, 500 + 1000);
+    }
+
+    btnEnterChat.addEventListener("click", openChatFromIntro);
+    btnSkipIntro.addEventListener("click", openChatFromIntro);
+    runIntroSequence();
+
+    function setDashboardExpanded(on) {
+      chatCard?.classList.toggle("chat-card--dashboard", on);
+      appShell?.classList.toggle("app-shell--dashboard", on);
+    }
+
+    function setAvatarSpeaking(on) {
+      avatarPane.classList.toggle("speaking", on);
+      if (avatarStatusText) avatarStatusText.textContent = on ? "추론 중…" : "온라인";
+    }
+
+    /** Mac/Windows 한글 IME: isComposing 만으로는 부족할 때가 있어 명시 추적 */
+    let imeComposing = false;
+    input.addEventListener("compositionstart", () => {
+      imeComposing = true;
+    });
+    input.addEventListener("compositionend", () => {
+      imeComposing = false;
+    });
+
+    let sendLock = false;
+
+    /** 프롬프트 answer_text 구역 제목 — 구버전 제목도 같은 패널로 정규화 */
+    const HOLO_SECTION_TITLES = [
+      "지금 우선 해야 할 일",
+      "지금 바로 하실 일",
+      "진행 순서(단계별 가이드)",
+      "단계별 실행 계획",
+      "준비·확인 체크리스트",
+      "체크리스트",
+      "함께 확인이 필요한 점",
+      "추가 확인 필요 사항",
+    ];
+
+    /** 본문에 남는 **굵게** 제거(구역 제목은 lineAsHoloSectionTitle에서 처리). */
+    function stripInlineMdBold(s) {
+      let out = String(s || "");
+      let prev;
+      do {
+        prev = out;
+        out = out.replace(/\*\*([^*]+)\*\*/g, "$1");
+      } while (out !== prev);
+      return out;
+    }
+
+    /**
+     * 한 줄이 홀로 구역 제목인지 판별. LLM이 **제목** 또는 ## 제목 형태로 줄 때 정규화.
+     * 같은 줄에 본문이 이어지면 restSameLine에 담음.
+     */
+    function lineAsHoloSectionTitle(line) {
+      let t = String(line || "").trim();
+      t = t.replace(/^#{1,6}\s+/, "");
+      let restSameLine = "";
+      const wrapped = t.match(/^\*{2}([^*]+)\*{2}(?:\s+(.*))?$/s);
+      if (wrapped) {
+        t = wrapped[1].trim();
+        restSameLine = (wrapped[2] || "").trim();
+      }
+      const sec = matchHoloSectionTitle(t);
+      if (!sec) return null;
+      return { sec, restSameLine };
+    }
+
+    function matchHoloSectionTitle(trimmedLine) {
+      const t = trimmedLine.trim();
+      const rules = [
+        [/^(?:\d+\.\s*)?지금 바로 하실 일\s*$/, "지금 우선 해야 할 일"],
+        [/^(?:\d+\.\s*)?지금 우선 해야 할 일\s*$/, "지금 우선 해야 할 일"],
+        [/^(?:\d+\.\s*)?진행 순서\(단계별 가이드\)\s*$/, "진행 순서(단계별 가이드)"],
+        [/^(?:\d+\.\s*)?단계별 실행 계획\s*$/, "진행 순서(단계별 가이드)"],
+        [/^(?:\d+\.\s*)?준비·확인 체크리스트\s*$/, "준비·확인 체크리스트"],
+        [/^(?:\d+\.\s*)?체크리스트\s*$/, "준비·확인 체크리스트"],
+        [/^(?:\d+\.\s*)?함께 확인이 필요한 점\s*$/, "함께 확인이 필요한 점"],
+        [/^(?:\d+\.\s*)?추가 확인 필요 사항\s*$/, "함께 확인이 필요한 점"],
+      ];
+      for (const [re, title] of rules) {
+        if (re.test(t)) return title;
+      }
+      if (HOLO_SECTION_TITLES.includes(t)) {
+        if (t === "지금 바로 하실 일") return "지금 우선 해야 할 일";
+        if (t === "단계별 실행 계획") return "진행 순서(단계별 가이드)";
+        if (t === "체크리스트") return "준비·확인 체크리스트";
+        if (t === "추가 확인 필요 사항") return "함께 확인이 필요한 점";
+        return t;
+      }
+      return null;
+    }
+
+    function parseHoloSections(raw) {
+      const lines = String(raw).split(/\r?\n/);
+      const blocks = [];
+      let buf = [];
+      let currentTitle = null;
+      for (const line of lines) {
+        const hit = lineAsHoloSectionTitle(line);
+        if (hit) {
+          const body = buf.join("\n").trimEnd();
+          if (currentTitle !== null) blocks.push({ title: currentTitle, body });
+          else if (body.length > 0) blocks.push({ title: null, body });
+          buf = [];
+          currentTitle = hit.sec;
+          if (hit.restSameLine) buf.push(hit.restSameLine);
+          continue;
+        }
+        buf.push(line);
+      }
+      const tail = buf.join("\n").trimEnd();
+      if (currentTitle !== null) blocks.push({ title: currentTitle, body: tail });
+      else if (tail.length > 0) blocks.push({ title: null, body: tail });
+      return blocks;
+    }
+
+    function nonEmptyLines(body) {
+      return body.split(/\r?\n/).map((l) => l.trim()).filter((l) => l.length > 0);
+    }
+
+    function stripBullet(line) {
+      const m = line.match(/^[-•·*＊]\s*(.+)$|^□\s*(.+)$|^☐\s*(.+)$|^\d+[\.)]\s*(.+)$/);
+      if (m) return (m[1] || m[2] || m[3] || m[4]).trim();
+      return line.trim();
+    }
+
+    function checklistValueIsSkippable(val) {
+      const v = String(val || "").trim();
+      if (!v) return true;
+      const trivial =
+        /^(해당\s*없음|해당없음|없음|없습니다|없음\.|별도\s*없음|특별한?\s*사항?\s*없음|비해당|해당\s*사항\s*없음|N\/A|n\/a|[-—–]+|미해당)$/i;
+      if (trivial.test(v)) return true;
+      if (/^DB\s*미기재\.?$/i.test(v)) return true;
+      return false;
+    }
+
+    function normalizeChecklistLabel(rawLabel) {
+      let s = String(rawLabel || "")
+        .replace(/[:：]\s*$/, "")
+        .replace(/!+$/u, "")
+        .trim();
+      if (/^신청\s*채널/.test(s)) return "신청·접수 방법";
+      if (/^놓치면\s*안\s*되는\s*포인트/.test(s)) return "꼭 확인할 포인트";
+      if (/^꼭\s*확인할\s*포인트/.test(s)) return "꼭 확인할 포인트";
+      return s;
+    }
+
+    function labelKeyForSplitting(rawLabel) {
+      const s = String(rawLabel || "").trim();
+      if (/^준비\s*서류/.test(s) || /^구비\s*서류/.test(s)) return "docs";
+      return "other";
+    }
+
+    function splitChecklistValuePieces(kind, value) {
+      const v = String(value || "").trim();
+      if (!v) return [];
+      if (kind === "docs") {
+        return v
+          .split(/[,，、]\s*/)
+          .map((x) => x.trim())
+          .filter((x) => x.length > 0 && !checklistValueIsSkippable(x));
+      }
+      return checklistValueIsSkippable(v) ? [] : [v];
+    }
+
+    function appendCheckRow(ul, itemText) {
+      const li = document.createElement("li");
+      li.className = "holo-check-item";
+      const lab = document.createElement("label");
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      const span = document.createElement("span");
+      span.className = "item-text";
+      span.textContent = itemText;
+      lab.appendChild(cb);
+      lab.appendChild(span);
+      li.appendChild(lab);
+      ul.appendChild(li);
+    }
+
+    function appendCheckGroup(ul, title, pieces) {
+      if (!pieces.length) return;
+      const wrap = document.createElement("li");
+      wrap.className = "holo-check-group";
+      const gt = document.createElement("div");
+      gt.className = "holo-check-group-title";
+      gt.textContent = title;
+      wrap.appendChild(gt);
+      const sub = document.createElement("ul");
+      sub.className = "holo-check-sub";
+      for (const p of pieces) appendCheckRow(sub, p);
+      wrap.appendChild(sub);
+      ul.appendChild(wrap);
+    }
+
+    function renderChecklistPanel(body) {
+      body = stripInlineMdBold(body);
+      const panel = document.createElement("div");
+      panel.className = "holo-panel holo-panel--checklist";
+      const scan = document.createElement("div");
+      scan.className = "holo-panel-scan";
+      scan.setAttribute("aria-hidden", "true");
+      panel.appendChild(scan);
+      const head = document.createElement("div");
+      head.className = "holo-panel-head";
+      const tag = document.createElement("span");
+      tag.className = "holo-panel-tag";
+      tag.textContent = "CHECKLIST";
+      const h3 = document.createElement("h3");
+      h3.className = "holo-panel-title";
+      h3.textContent = "체크리스트";
+      head.appendChild(tag);
+      head.appendChild(h3);
+      panel.appendChild(head);
+      const ul = document.createElement("ul");
+      ul.className = "holo-checklist";
+
+      let currentGroup = null;
+
+      function flushGroup() {
+        if (!currentGroup) return;
+        const { displayTitle, items } = currentGroup;
+        currentGroup = null;
+        if (!items.length) return;
+        appendCheckGroup(ul, displayTitle, items);
+      }
+
+      const rawLines = body.split(/\r?\n/);
+      for (const raw of rawLines) {
+        const t = raw.trim();
+        if (!t) {
+          flushGroup();
+          continue;
+        }
+
+        const isSubLine = /^\s+[-•·*＊]\s/.test(raw);
+        if (isSubLine) {
+          const sub = stripBullet(t);
+          if (sub && currentGroup && !checklistValueIsSkippable(sub))
+            currentGroup.items.push(sub);
+          else if (sub && !currentGroup && !checklistValueIsSkippable(sub))
+            appendCheckRow(ul, sub);
+          continue;
+        }
+
+        flushGroup();
+
+        const text = stripBullet(t);
+        if (!text) continue;
+
+        if (/^준비\s*서류$|^구비\s*서류$/.test(text)) {
+          currentGroup = { displayTitle: normalizeChecklistLabel(text), items: [] };
+          continue;
+        }
+
+        const colon = text.match(/^(.+?)[:：]\s*(.*)$/s);
+        if (colon) {
+          const labelRaw = colon[1].trim();
+          const valueRaw = colon[2].trim();
+          if (checklistValueIsSkippable(valueRaw)) continue;
+          const displayLabel = normalizeChecklistLabel(labelRaw);
+          const splitKind = labelKeyForSplitting(labelRaw);
+          const pieces = splitChecklistValuePieces(splitKind, valueRaw);
+          if (!pieces.length) continue;
+          if (splitKind === "docs" && pieces.length >= 1) {
+            appendCheckGroup(ul, displayLabel, pieces);
+            continue;
+          }
+          appendCheckRow(ul, `${displayLabel}: ${valueRaw}`);
+          continue;
+        }
+        if (checklistValueIsSkippable(text)) continue;
+        appendCheckRow(ul, text);
+      }
+      flushGroup();
+
+      panel.appendChild(ul);
+      return panel;
+    }
+
+    function renderStepsPanel(body) {
+      body = stripInlineMdBold(body);
+      const panel = document.createElement("div");
+      panel.className = "holo-panel holo-panel--steps";
+      const scan = document.createElement("div");
+      scan.className = "holo-panel-scan";
+      scan.setAttribute("aria-hidden", "true");
+      panel.appendChild(scan);
+      const head = document.createElement("div");
+      head.className = "holo-panel-head";
+      const tag = document.createElement("span");
+      tag.className = "holo-panel-tag";
+      tag.textContent = "EXECUTION PLAN";
+      const h3 = document.createElement("h3");
+      h3.className = "holo-panel-title";
+      h3.textContent = "단계별 실행 계획";
+      head.appendChild(tag);
+      head.appendChild(h3);
+      panel.appendChild(head);
+      const ol = document.createElement("ol");
+      ol.className = "holo-steps";
+      const lines = nonEmptyLines(body);
+      let autoN = 0;
+      for (const line of lines) {
+        let num = null;
+        let rest = line;
+        const m1 = line.match(/^(\d+)\s*단계[：:]\s*(.*)$/);
+        if (m1) {
+          num = parseInt(m1[1], 10);
+          rest = (m1[2] || "").trim() || m1[1] + "단계";
+        } else {
+          const m2 = line.match(/^(\d+)[\.)]\s+(.*)$/);
+          if (m2) {
+            num = parseInt(m2[1], 10);
+            rest = (m2[2] || "").trim();
+          } else {
+            autoN += 1;
+            num = autoN;
+            rest = stripBullet(line);
+          }
+        }
+        if (!rest) continue;
+        const li = document.createElement("li");
+        li.className = "holo-step";
+        const numEl = document.createElement("span");
+        numEl.className = "holo-step-num";
+        numEl.textContent = String(num);
+        const textEl = document.createElement("span");
+        textEl.className = "holo-step-text";
+        textEl.textContent = stripInlineMdBold(rest);
+        li.appendChild(numEl);
+        li.appendChild(textEl);
+        ol.appendChild(li);
+      }
+      panel.appendChild(ol);
+      return panel;
+    }
+
+    function renderPriorityCallout(body) {
+      const el = document.createElement("div");
+      el.className = "holo-callout holo-callout--priority";
+      el.setAttribute("role", "note");
+      const t = document.createElement("div");
+      t.className = "holo-callout-title";
+      t.textContent = "지금 우선 해야 할 일";
+      const bd = document.createElement("div");
+      bd.className = "holo-callout-body";
+      bd.textContent = stripInlineMdBold(body);
+      el.appendChild(t);
+      el.appendChild(bd);
+      return el;
+    }
+
+    function renderFollowupCallout(body) {
+      const el = document.createElement("div");
+      el.className = "holo-callout holo-callout--followup";
+      el.setAttribute("role", "note");
+      const t = document.createElement("div");
+      t.className = "holo-callout-title";
+      t.textContent = "함께 확인이 필요한 점";
+      const bd = document.createElement("div");
+      bd.className = "holo-callout-body";
+      bd.textContent = stripInlineMdBold(body);
+      el.appendChild(t);
+      el.appendChild(bd);
+      return el;
+    }
+
+    function append(role, text) {
+      setDashboardExpanded(false);
+      const div = document.createElement("div");
+      div.className = "msg " + (role === "user" ? "user" : "bot");
+      div.textContent = text;
+      messages.appendChild(div);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    /**
+     * action_agent `_format_external_web_appendix` 와 동일한 구획:
+     * --- 줄 다음 ## 더 찾아본 내용 이후는 웹 보충(참고)으로 분리.
+     */
+    function splitWebSupplement(raw) {
+      const s = String(raw);
+      const re = /\r?\n-{3,}\s*\r?\n##\s*더 찾아본 내용\s*\r?\n/i;
+      const m = re.exec(s);
+      if (!m) return { main: s, supplement: null };
+      const main = s.slice(0, m.index).trimEnd();
+      let supplement = s.slice(m.index + m[0].length).replace(/^\r?\n/, "").trimEnd();
+      if (!supplement) return { main: s.trimEnd(), supplement: null };
+      return { main, supplement };
+    }
+
+    let webSupplementSeq = 0;
+
+    function tryHttpUrl(raw) {
+      let s = String(raw);
+      for (let n = 0; n < 12 && s.length >= 8; n++) {
+        try {
+          const u = new URL(s);
+          if (u.protocol === "http:" || u.protocol === "https:") {
+            return { href: u.href, display: s };
+          }
+        } catch {
+          /* ignore */
+        }
+        const t = s.replace(/[.,;:!?)*\]}]+$/, "");
+        if (t === s) break;
+        s = t;
+      }
+      return null;
+    }
+
+    /** 일반 텍스트 구간에서 http(s) URL만 <a>로 (noopener, 새 탭). */
+    function appendTextWithUrls(parent, text) {
+      if (!text) return;
+      const urlRe = /https?:\/\/[^\s<>"']+/gi;
+      let last = 0;
+      let m;
+      while ((m = urlRe.exec(text)) !== null) {
+        if (m.index > last) {
+          parent.appendChild(document.createTextNode(text.slice(last, m.index)));
+        }
+        const raw = m[0];
+        const ok = tryHttpUrl(raw);
+        if (ok) {
+          const a = document.createElement("a");
+          a.href = ok.href;
+          a.textContent = ok.display;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.className = "web-supplement-link";
+          parent.appendChild(a);
+          if (raw.length > ok.display.length) {
+            parent.appendChild(document.createTextNode(raw.slice(ok.display.length)));
+          }
+        } else {
+          parent.appendChild(document.createTextNode(raw));
+        }
+        last = m.index + raw.length;
+      }
+      if (last < text.length) {
+        parent.appendChild(document.createTextNode(text.slice(last)));
+      }
+    }
+
+    /** **강조** → <strong>(내부도 URL 링크), 나머지 구간도 URL 링크. */
+    function fillWebSupplementPanel(panel, body) {
+      panel.textContent = "";
+      const src = String(body);
+      const re = /\*\*([^*]+)\*\*/g;
+      let last = 0;
+      let m;
+      while ((m = re.exec(src)) !== null) {
+        if (m.index > last) {
+          appendTextWithUrls(panel, src.slice(last, m.index));
+        }
+        const bold = document.createElement("strong");
+        appendTextWithUrls(bold, m[1]);
+        panel.appendChild(bold);
+        last = re.lastIndex;
+      }
+      if (last < src.length) {
+        appendTextWithUrls(panel, src.slice(last));
+      }
+    }
+
+    function renderWebSupplementDisclosure(body) {
+      const root = document.createElement("div");
+      root.className = "web-supplement";
+
+      const panelId = "web-supplement-panel-" + String(++webSupplementSeq);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "web-supplement-toggle";
+      btn.setAttribute("aria-expanded", "false");
+      btn.setAttribute("aria-controls", panelId);
+
+      const label = document.createElement("span");
+      label.className = "web-supplement-toggle-label";
+      label.textContent = "더 찾아본 내용";
+
+      const hint = document.createElement("span");
+      hint.className = "web-supplement-toggle-hint";
+      hint.textContent =
+        "등록 정보 밖을 웹에서 더 찾은 참고 · 눌러 펼치기";
+
+      const chev = document.createElement("span");
+      chev.className = "web-supplement-chevron";
+      chev.setAttribute("aria-hidden", "true");
+      chev.textContent = "▼";
+
+      btn.appendChild(label);
+      btn.appendChild(hint);
+      btn.appendChild(chev);
+
+      const panel = document.createElement("div");
+      panel.id = panelId;
+      panel.className = "web-supplement-panel";
+      panel.hidden = true;
+      panel.setAttribute("role", "region");
+      panel.setAttribute("aria-label", "더 찾아본 내용(웹 참고)");
+      fillWebSupplementPanel(panel, body);
+
+      btn.addEventListener("click", () => {
+        const open = btn.getAttribute("aria-expanded") === "true";
+        const next = !open;
+        btn.setAttribute("aria-expanded", next ? "true" : "false");
+        panel.hidden = !next;
+        root.classList.toggle("web-supplement--open", next);
+      });
+
+      root.appendChild(btn);
+      root.appendChild(panel);
+      return root;
+    }
+
+    /** 상단 안내 ↔ '아래 후보 중…' 사이에 빠른 선택을 끼우기 위한 분할(없으면 전체를 top). */
+    function splitMulticandidateReply(s) {
+      const t = String(s || "");
+      const re = /\n+(?=아래\s*후보\s*중)/;
+      const m = re.exec(t);
+      if (!m) return { top: t.trim(), tail: null };
+      return {
+        top: t.slice(0, m.index).trim(),
+        tail: t.slice(m.index).replace(/^\n+/, "").trim(),
+      };
+    }
+
+    function fillCandidateStructuredMessage(el, text, selectionOptions) {
+      el.textContent = "";
+      el.classList.remove("candidate-reply-plain");
+      const plain = stripInlineMdBold(String(text || ""));
+      if (!selectionOptions || selectionOptions.length < 2) {
+        el.textContent = plain;
+        return false;
+      }
+      el.classList.add("candidate-reply-plain");
+      el.textContent = plain;
+      return true;
+    }
+
+    function appendMulticandidatePlainLayout(cluster, text, selectionOptions) {
+      const clean = stripInlineMdBold(String(text || ""));
+      const { top, tail } = splitMulticandidateReply(clean);
+      const eyebrow = document.createElement("div");
+      eyebrow.className = "candidate-plain-eyebrow";
+      eyebrow.textContent = "매칭된 민원·지원 서비스";
+      cluster.appendChild(eyebrow);
+      if (top) {
+        const d = document.createElement("div");
+        d.className = "msg bot candidate-reply-plain";
+        d.textContent = top;
+        cluster.appendChild(d);
+      }
+      attachCandidateSelectBar(cluster, selectionOptions);
+      if (tail) {
+        const d = document.createElement("div");
+        d.className = "msg bot candidate-reply-plain";
+        d.textContent = tail;
+        cluster.appendChild(d);
+      }
+    }
+
+    function attachCandidateSelectBar(container, selectionOptions) {
+      if (!selectionOptions || selectionOptions.length < 2) return;
+      const sorted = selectionOptions
+        .filter(
+          (o) =>
+            o &&
+            Number.isFinite(Number(o.index)) &&
+            Number(o.index) >= 1 &&
+            String(o.label || "").trim(),
+        )
+        .sort((a, b) => Number(a.index) - Number(b.index));
+      if (sorted.length < 2) return;
+      const section = document.createElement("div");
+      section.className = "candidate-pick-section";
+      const lbl = document.createElement("div");
+      lbl.className = "candidate-pick-section-label";
+      lbl.textContent =
+        "빠른 선택 · 번호를 누르면 해당 서비스로 이어집니다";
+      const bar = document.createElement("div");
+      bar.className = "candidate-select-bar";
+      if (sorted.length >= 6) bar.classList.add("candidate-select-bar--many");
+      bar.setAttribute("role", "group");
+      bar.setAttribute("aria-label", "서비스 후보 선택");
+      for (const opt of sorted) {
+        const idx = Number(opt.index);
+        const label = String(opt.label || "").trim();
+        if (!Number.isFinite(idx) || idx < 1 || !label) continue;
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "candidate-pick-btn";
+        b.setAttribute("data-candidate-index", String(idx));
+        b.setAttribute("data-full-label", label);
+        b.setAttribute("aria-label", `${idx}번 후보: ${label}`);
+        b.title = label;
+        const numEl = document.createElement("span");
+        numEl.className = "candidate-pick-num";
+        numEl.textContent = String(idx);
+        const body = document.createElement("span");
+        body.className = "candidate-pick-body";
+        const title = document.createElement("span");
+        title.className = "candidate-pick-title";
+        const sub = document.createElement("span");
+        sub.className = "candidate-pick-sub";
+        const hint = document.createElement("span");
+        hint.className = "candidate-pick-hint";
+        hint.textContent = "터치하여 선택";
+        const dash = label.indexOf(" - ");
+        if (dash > 0) {
+          title.textContent = label.slice(0, dash).trim();
+          sub.textContent = label.slice(dash + 3).trim();
+        } else {
+          title.textContent = label;
+        }
+        body.appendChild(title);
+        if (sub.textContent.trim()) body.appendChild(sub);
+        body.appendChild(hint);
+        b.appendChild(numEl);
+        b.appendChild(body);
+        bar.appendChild(b);
+      }
+      if (!bar.children.length) return;
+      section.appendChild(lbl);
+      section.appendChild(bar);
+      container.appendChild(section);
+    }
+
+    function appendBotRich(text, selectionOptions) {
+      const { main, supplement } = splitWebSupplement(text);
+      const blocks = parseHoloSections(main);
+      const hasHolo = blocks.some((b) => b.title);
+
+      function finishMsg(wrap, hasBoxedPanels) {
+        if (supplement) wrap.appendChild(renderWebSupplementDisclosure(supplement));
+        attachCandidateSelectBar(wrap, selectionOptions);
+        messages.appendChild(wrap);
+        setDashboardExpanded(hasBoxedPanels || false);
+        messages.scrollTop = messages.scrollHeight;
+      }
+
+      if (!hasHolo) {
+        if (supplement) {
+          const wrap = document.createElement("div");
+          wrap.className = "msg bot holo-msg";
+          if (main.trim()) {
+            const intro = document.createElement("div");
+            intro.className = "holo-msg-intro";
+            fillCandidateStructuredMessage(intro, main, selectionOptions);
+            wrap.appendChild(intro);
+          }
+          finishMsg(wrap, false);
+          return;
+        }
+        if (selectionOptions && selectionOptions.length >= 2) {
+          const cluster = document.createElement("div");
+          cluster.className =
+            "bot-reply-cluster bot-reply-cluster--candidates";
+          appendMulticandidatePlainLayout(cluster, text, selectionOptions);
+          messages.appendChild(cluster);
+          setDashboardExpanded(false);
+          messages.scrollTop = messages.scrollHeight;
+          return;
+        }
+        append("bot", text);
+        return;
+      }
+
+      const wrap = document.createElement("div");
+      wrap.className = "msg bot holo-msg";
+      let boardRow = [];
+      function flushBoard() {
+        if (!boardRow.length) return;
+        const board = document.createElement("div");
+        board.className = "holo-board";
+        for (const node of boardRow) board.appendChild(node);
+        wrap.appendChild(board);
+        boardRow = [];
+      }
+      let hasBoxedPanels = false;
+      for (const b of blocks) {
+        if (b.title === null) {
+          if (b.body.trim()) {
+            flushBoard();
+            const intro = document.createElement("div");
+            intro.className = "holo-msg-intro";
+            fillCandidateStructuredMessage(intro, b.body, selectionOptions);
+            wrap.appendChild(intro);
+          }
+          continue;
+        }
+        if (!b.body.trim()) continue;
+        if (b.title === "지금 우선 해야 할 일") {
+          flushBoard();
+          wrap.appendChild(renderPriorityCallout(b.body));
+        } else if (b.title === "함께 확인이 필요한 점") {
+          flushBoard();
+          wrap.appendChild(renderFollowupCallout(b.body));
+        } else if (b.title === "진행 순서(단계별 가이드)") {
+          hasBoxedPanels = true;
+          boardRow.push(renderStepsPanel(b.body));
+        } else if (b.title === "준비·확인 체크리스트") {
+          hasBoxedPanels = true;
+          boardRow.push(renderChecklistPanel(b.body));
+        }
+      }
+      flushBoard();
+      finishMsg(wrap, hasBoxedPanels);
+    }
+
+    async function postChat(text) {
+      const r = await fetch("/api/v1/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify({ message: text }),
+      });
+      if (!r.ok) {
+        const err = await r.json().catch(() => ({}));
+        throw new Error(err.detail || r.statusText);
+      }
+      return r.json();
+    }
+
+    async function processUserMessage(text, { clearInput = true } = {}) {
+      if (sendLock) return;
+      sendLock = true;
+      if (clearInput) input.value = "";
+      send.disabled = true;
+      typing.classList.add("on");
+      setAvatarSpeaking(true);
+      try {
+        const data = await postChat(text);
+        appendBotRich(data.reply, data.selection_options || null);
+      } catch (e) {
+        append("bot", "일시적으로 응답할 수 없습니다. 잠시 후 다시 시도해 주세요.\n(" + (e.message || e) + ")");
+      } finally {
+        typing.classList.remove("on");
+        setAvatarSpeaking(false);
+        send.disabled = false;
+        sendLock = false;
+        input.focus();
+      }
+    }
+
+    async function newSession() {
+      await fetch("/api/v1/session/new", { method: "POST", credentials: "same-origin" });
+      messages.innerHTML = "";
+      append("bot", CHAT_SEED_MESSAGE);
+    }
+
+    async function sendMessage() {
+      const text = input.value.trim();
+      if (!text) return;
+      append("user", text);
+      await processUserMessage(text, { clearInput: true });
+    }
+
+    messages.addEventListener("click", (e) => {
+      const el = e.target.closest(".candidate-pick-btn[data-candidate-index]");
+      if (!el || !messages.contains(el)) return;
+      if (sendLock) return;
+      e.preventDefault();
+      const idx = parseInt(el.getAttribute("data-candidate-index"), 10);
+      const label = el.getAttribute("data-full-label") || "";
+      if (!Number.isFinite(idx) || idx < 1) return;
+      const short =
+        label.length > 40 ? label.slice(0, 40) + "…" : label;
+      append("user", short ? `${idx}번 · ${short}` : `${idx}번`);
+      void processUserMessage(String(idx), { clearInput: false });
+    });
+
+    send.addEventListener("click", sendMessage);
+
+    // Enter 전송: 조합 중이면 막지 않음 → preventDefault로 조합 깨짐 방지
+    // 조합 직후에는 값 반영이 한 틱 늦을 수 있어 rAF 2회 후 읽기 → 마지막 글자 중복·누락 완화
+    input.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" || e.shiftKey) return;
+      if (imeComposing || e.isComposing || e.keyCode === 229) return;
+      e.preventDefault();
+      e.stopPropagation();
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => sendMessage());
+      });
+    });
+    btnNew.addEventListener("click", newSession);
+    document.getElementById("chips").addEventListener("click", (e) => {
+      const t = e.target.closest(".chip");
+      if (!t) return;
+      const q = t.getAttribute("data-q");
+      if (q) {
+        input.value = q;
+        sendMessage();
+      }
+    });
+
+  </script>
+</body>
+</html>

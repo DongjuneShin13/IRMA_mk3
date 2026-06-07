@@ -1,0 +1,10 @@
+default_model: "gpt-4.1-mini"
+project_name: "IRMA_mk1"
+
+nlp_mapping_tool:
+  # 실제 Supabase 연결 정보는 .env 에서 읽어 다른 사람이 구현
+  top_k: 5
+
+logging:
+  level: "INFO"
+
